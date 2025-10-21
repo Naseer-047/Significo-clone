@@ -62,8 +62,72 @@ function teamAnimation(){
     })
 })
 }
+function paraAnimation(){
+    var clutter="";
+document.querySelector('.textpara')
+.textContent.split("")
+.forEach(function(e){
+    if(e===" ") clutter+=`<span>&nbsp;</span>`
+    clutter+=`<span>${e}</span>`
+})
+document.querySelector('.textpara').innerHTML=clutter;
+
+gsap.set(".textpara span",{opacity:.1})
+gsap.to(".textpara span",{
+    scrollTrigger:{
+        trigger:'.para',
+        
+        start:"top 40%",
+        end:"bottem 90%",
+        scrub:0.2,
+    },
+    opacity:1,
+    stagger:.03,
+    
+    duration:10
+})
+}
+ function loco(){
+    (function () {
+        const locomotiveScroll = new LocomotiveScroll();
+    })();
+}
+function capsulesAnimation(){
+    gsap.to(".capsule:nth-child(2)", 
+        {
+            scrollTrigger:{
+                trigger:".capsules",
+                start:"top 70%",
+                end:"bottom bottom",
+               
+                scrub:1
+            },
+            y:0,
+            ease: Power4
+        }
+    )
+}
+// After gsap and ScrollTrigger are loaded and registered
+document.querySelectorAll(".section").forEach((section) => {
+  ScrollTrigger.create({
+    trigger: section,            // fix: was "teigger"
+    start: "top 50%",
+    end: "bottom 50%",
+    // markers: true,            // debug if needed
+    onEnter() {
+      const theme = section.dataset.color; // e.g., "black" | "white" | "salmon" | "cyan"
+      if (theme) document.body.setAttribute("theme", theme);
+    },
+    onEnterBack() {
+      const theme = section.dataset.color;
+      if (theme) document.body.setAttribute("theme", theme);
+    }
+  });
+});
+
+capsulesAnimation();
+loco();
 homepageAnimation();
 realPageAnimation();
 teamAnimation();
-
-
+paraAnimation();
