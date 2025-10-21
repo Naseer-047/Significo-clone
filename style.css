@@ -6,7 +6,9 @@
     --dsalmon:#532521;
     --dcyan:#1f2f32;
 }
-
+.vdodiv{
+    clip-path: circle(var(--clip) at 50% 50%);
+}
 *{
     font-family: PP Neue Machina;
 }
